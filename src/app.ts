@@ -1,6 +1,8 @@
 import express, { Application, Request, Response } from 'express'
 import cors from 'cors'
+import swaggerUi from 'swagger-ui-express'
 import alunoRoutes from './routes/alunoRoutes'
+import swaggerSpecs from './config/swagger'
 
 const app: Application = express()
 
@@ -8,6 +10,9 @@ const app: Application = express()
 app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+
+// Documentação Swagger
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs))
 
 // Rota de teste
 app.get('/', (req: Request, res: Response) => {
